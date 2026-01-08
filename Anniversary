@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary My Love</title>
+
+<style>
+/* ---------- GLOBAL STYLES ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+    overflow-x: hidden;
+    text-align: center;
+    color: #5a1a2c;
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.container {
+    padding: 60px 20px;
+    max-width: 900px;
+    margin: auto;
+    animation: fadeIn 2s ease;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* ---------- MESSAGE BOX ---------- */
+.message-box {
+    width: 100%;
+    max-width: 700px;
+    height: 150px;
+    padding: 15px;
+    margin: 30px auto;
+    border-radius: 15px;
+    border: none;
+    font-size: 1.1rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    resize: none;
+}
+
+.message-box:focus {
+    outline: none;
+}
+
+/* ---------- DATE COUNTER ---------- */
+.counter {
+    font-size: 1.3rem;
+    margin-top: 20px;
+}
+
+/* ---------- GALLERY ---------- */
+.gallery {
+    margin-top: 50px;
+}
+
+.gallery img {
+    width: 100%;
+    max-width: 500px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: opacity 1s ease;
+}
+
+/* ---------- FLOATING HEARTS ---------- */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: rgba(255, 0, 100, 0.5);
+    font-size: 20px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 600px) {
+    h1 { font-size: 2.2rem; }
+    .gallery img { height: 220px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ---------- BACKGROUND MUSIC ---------- -->
+<audio id="bgMusic" loop>
+    <!-- Replace this with your own romantic music file -->
+    <source src="cute.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Happy Anniversary, My Love ❤️</h1>
+    <p class="subtitle">Every moment with you is my favorite.</p>
+
+    <!-- EMPTY MESSAGE BOX -->
+    <textarea class="message-box" placeholder="Write your heartfelt message here..."></textarea>
+
+    <!-- DATE COUNTER -->
+    <div class="counter" id="dayCounter"></div>
+
+    <!-- GALLERY -->
+    <div class="gallery">
+        <img id="slideshow" src="photo1" alt="Memories">
+    </div>
+</div>
+
+<script>
+/* ---------- FLOATING HEARTS ---------- */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+setInterval(createHeart, 400);
+
+/* ---------- BACKGROUND MUSIC (user interaction required) ---------- */
+document.body.addEventListener("click", () => {
+    document.getElementById("bgMusic").play();
+}, { once: true });
+
+/* ---------- DATE COUNTER ---------- */
+/* SET YOUR ANNIVERSARY START DATE HERE */
+const startDate = new Date("2024-01-09"); // <-- CHANGE THIS DATE
+const today = new Date();
+const diffTime = Math.abs(today - startDate);
+const daysTogether = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+document.getElementById("dayCounter").innerHTML =
+    `We have been together for <strong>${daysTogether}</strong> beautiful days 💕`;
+
+/* ---------- SLIDESHOW ---------- */
+const images = [
+    "photo1.jpeg",
+    "photo2.jpeg",
+    "photo3.jpeg"
+]; // Replace with your images
+
+let index = 0;
+const slideshow = document.getElementById("slideshow");
+
+setInterval(() => {
+    slideshow.style.opacity = 0;
+    setTimeout(() => {
+        index = (index + 1) % images.length;
+        slideshow.src = images[index];
+        slideshow.style.opacity = 1;
+    }, 1000);
+}, 4000);
+</script>
+
+</body>
+</html>
